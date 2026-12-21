@@ -14,13 +14,36 @@ internal static class ReflectionHelper
     public static object? InvokeRequired(object instance, string methodName, params object?[] args)
     {
         var type = instance.GetType();
-        var method = type.GetMethod(methodName, BindingFlags.Public | BindingFlags.Instance)
-                     ?? throw new InvalidOperationException($"Method '{methodName}' not found on {type.FullName}.");
+        var candidates = type.GetMethods(BindingFlags.Public | BindingFlags.Instance)
+            .Where(m => m.Name == methodName && m.GetParameters().Length == args.Length)
+            .ToArray();
+        var method = candidates.FirstOrDefault(m => ParametersMatch(m.GetParameters(), args))
+                     ?? (candidates.Length == 1 ? candidates[0] : null)
+                     ?? throw new InvalidOperationException(
+                         candidates.Length > 1
+                             ? $"Ambiguous method '{methodName}' on {type.FullName} for {args.Length} argument(s)."
+                             : $"Method '{methodName}' not found on {type.FullName}.");
 
         var result = method.Invoke(instance, args);
         EnsureOperationSuccess(result, methodName);
 
         return result;
+    }
+
+    private static bool ParametersMatch(ParameterInfo[] parameters, object?[] args)
+    {
+        for (var i = 0; i < parameters.Length; i++)
+        {
+            var parameterType = parameters[i].ParameterType;
+            var argument = args[i];
+            if (argument is null)
+            {
+                if (parameterType.IsValueType && Nullable.GetUnderlyingType(parameterType) is null) return false;
+                continue;
+            }
+            if (!parameterType.IsInstanceOfType(argument)) return false;
+        }
+        return true;
     }
 
     public static void EnsureOperationSuccess(object? result, string operationName)

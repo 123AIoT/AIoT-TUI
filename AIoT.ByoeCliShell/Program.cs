@@ -264,9 +264,9 @@ internal static class Program
         Console.WriteLine("aiot-byoe-cli commands:");
         Console.WriteLine("  list");
         Console.WriteLine("  client-connect --protocol <...> --endpoint <...>");
-        Console.WriteLine("  client-read  --protocol <modbus.tcp|modbus.rtu|siemens.s7|melsec|omron|delta|xinje> --endpoint <...> --address <...> [--type int|float|bool|string]");
-        Console.WriteLine("  client-browse --protocol <...> --endpoint <...> [--addresses a1,a2,...] [--start 100 --count 10] [--type int|float|bool|string]");
-        Console.WriteLine("  client-write --protocol <...> --endpoint <...> --address <...> --value <...> [--type int|float|bool|string]");
+        Console.WriteLine("  client-read  --protocol <modbus.tcp|modbus.rtu|siemens.s7|melsec|omron|delta|xinje> --endpoint <...> --address <...> [--type int|int32|uint16|float|bool|string]");
+        Console.WriteLine("  client-browse --protocol <...> --endpoint <...> [--addresses a1,a2,...] [--start 100 --count 10] [--type int|int32|uint16|float|bool|string]");
+        Console.WriteLine("  client-write --protocol <...> --endpoint <...> --address <...> --value <...> [--type int|int32|uint16|float|bool|string]");
         Console.WriteLine("  sim-run      --protocol modbus.tcp --port 502 [--preloadAddress 100 --preloadValue 123 --type int]");
         Console.WriteLine();
         Console.WriteLine("Common options for endpoint/protocol:");

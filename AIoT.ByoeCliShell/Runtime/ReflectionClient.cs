@@ -20,6 +20,11 @@ internal sealed class ReflectionClient(string protocol, object instance, Action<
             "bool" => ReadScalar("ReadBool", address),
             "float" => ReadScalar("ReadFloat", address),
             "string" => ReadString(address),
+            "int" or "short" or "int16" => ReadScalar("ReadInt16", address),
+            "ushort" or "uint16" or "word" => ReadScalar("ReadUInt16", address),
+            "uint" or "uint32" or "dword" => ReadScalar("ReadUInt32", address),
+            "long" or "int64" => ReadScalar("ReadInt64", address),
+            "ulong" or "uint64" => ReadScalar("ReadUInt64", address),
             _ => ReadScalar("ReadInt32", address)
         };
     }
@@ -34,6 +39,14 @@ internal sealed class ReflectionClient(string protocol, object instance, Action<
             "bool" => InvokeWrite(address, bool.Parse(value)),
             "float" => InvokeWrite(address, float.Parse(value)),
             "string" => InvokeWrite(address, value),
+            // Byoe 的 D/MW/DM 等地址是 16 位寄存器；旧的通用 "int" 按 Int32
+            // 写入会一次写两个字，部分 PLC 对 MW 写直接回异常。int 按 Int16，
+            // 需要 32 位的调用方显式用 int32。
+            "int" or "short" or "int16" => InvokeWrite(address, short.Parse(value)),
+            "ushort" or "uint16" or "word" => InvokeWrite(address, ushort.Parse(value)),
+            "uint" or "uint32" or "dword" => InvokeWrite(address, uint.Parse(value)),
+            "long" or "int64" => InvokeWrite(address, long.Parse(value)),
+            "ulong" or "uint64" => InvokeWrite(address, ulong.Parse(value)),
             _ => InvokeWrite(address, int.Parse(value))
         };
 
