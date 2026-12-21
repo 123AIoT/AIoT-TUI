@@ -224,7 +224,7 @@ namespace Byoe.ModBus
 			softIncrementCount = new SoftIncrementCount(65535L, 0L);
 			base.WordLength = 1;
 			station = 1;
-			base.ByteTransform = new RegularByteTransform(DataFormat.CDAB);
+			base.ByteTransform = new RegularByteTransform(DataFormat.ABCD);
 		}
 
 		/// <summary>

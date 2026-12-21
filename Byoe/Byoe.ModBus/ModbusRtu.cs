@@ -111,7 +111,7 @@ namespace Byoe.ModBus
 		/// </summary>
 		public ModbusRtu()
 		{
-			base.ByteTransform = new RegularByteTransform(DataFormat.CDAB);
+			base.ByteTransform = new RegularByteTransform(DataFormat.ABCD);
 			base.ReceiveEmptyDataCount = 8;
 		}
 

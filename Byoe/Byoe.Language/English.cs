@@ -262,13 +262,13 @@ namespace Byoe.Language
 
 		public override string LogNetFinishTimeWrong => "The format of the end time is incorrect. Please enter the end time again";
 
-		public override string ModbusTcpFunctionCodeNotSupport => "Unsupported function code";
+		public override string ModbusTcpFunctionCodeNotSupport => "Illegal function";
 
-		public override string ModbusTcpFunctionCodeOverBound => "Data read out of bounds";
+		public override string ModbusTcpFunctionCodeOverBound => "Illegal data address";
 
-		public override string ModbusTcpFunctionCodeQuantityOver => "Read length exceeds maximum value";
+		public override string ModbusTcpFunctionCodeQuantityOver => "Illegal data value";
 
-		public override string ModbusTcpFunctionCodeReadWriteException => "Read and Write exceptions";
+		public override string ModbusTcpFunctionCodeReadWriteException => "Server device failure";
 
 		public override string ModbusTcpReadCoilException => "Read Coil anomalies";
 

@@ -206,7 +206,7 @@ public sealed class MonitorPointDialog : Dialog
 
     private bool IsAddressValidForProtocol(string address) => _protocol switch
     {
-        "modbus.tcp" or "modbus.rtu" => Regex.IsMatch(address, @"^(?:s=\d+;)?\d+(?:\.\d+)?$", RegexOptions.IgnoreCase),
+        "modbus.tcp" or "modbus.rtu" => Regex.IsMatch(address, @"^(?:(?:s|x|w)=\d+;|format=(?:ABCD|BADC|CDAB|DCBA);)*\d+(?:\.\d+)?$", RegexOptions.IgnoreCase),
         "siemens.s7" => Regex.IsMatch(address, @"^(?:DB\d+\.\d+(?:\.\d+)?|[MIQ]\d+(?:\.\d+)?)$", RegexOptions.IgnoreCase),
         "melsec" or "delta" or "xinje" => Regex.IsMatch(address, @"^[A-Z]{1,4}\d+(?:\.\d+)?$", RegexOptions.IgnoreCase),
         "omron" => Regex.IsMatch(address, @"^(?:D|W|H|AR|CIO)\d+(?:\.\d+)?$", RegexOptions.IgnoreCase),
@@ -216,7 +216,7 @@ public sealed class MonitorPointDialog : Dialog
 
     private string GetAddressValidationMessage() => _protocol switch
     {
-        "modbus.tcp" or "modbus.rtu" => "Invalid address. Examples: 100, 100.0, s=2;100",
+        "modbus.tcp" or "modbus.rtu" => "Invalid address. Examples: 100, 100.0, s=2;x=3;100, format=ABCD;s=2;x=3;100",
         "siemens.s7" => "Invalid address. Examples: DB1.0, M100, I0.0",
         "melsec" => "Invalid address. Examples: D100, M100, X0",
         "omron" => "Invalid address. Examples: D100, CIO0.00, W100",

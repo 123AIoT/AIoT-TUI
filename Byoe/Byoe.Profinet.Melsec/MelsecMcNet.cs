@@ -70,7 +70,7 @@ namespace Byoe.Profinet.Melsec
 		public MelsecMcNet()
 		{
 			base.WordLength = 1;
-			base.ByteTransform = new RegularByteTransform();
+			base.ByteTransform = new RegularByteTransform(DataFormat.BADC);
 		}
 
 		/// <summary>

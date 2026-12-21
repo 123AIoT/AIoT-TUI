@@ -264,13 +264,13 @@ namespace Byoe.Language
 
 		public virtual string LogNetFinishTimeWrong => "结束时间的格式不正确，请重新输入";
 
-		public virtual string ModbusTcpFunctionCodeNotSupport => "不支持的功能码";
+		public virtual string ModbusTcpFunctionCodeNotSupport => "非法功能（Illegal Function）";
 
-		public virtual string ModbusTcpFunctionCodeOverBound => "读取的数据越界";
+		public virtual string ModbusTcpFunctionCodeOverBound => "非法数据地址（Illegal Data Address）";
 
-		public virtual string ModbusTcpFunctionCodeQuantityOver => "读取长度超过最大值";
+		public virtual string ModbusTcpFunctionCodeQuantityOver => "非法数据值（Illegal Data Value）";
 
-		public virtual string ModbusTcpFunctionCodeReadWriteException => "读写异常";
+		public virtual string ModbusTcpFunctionCodeReadWriteException => "从站设备故障（Server Device Failure）";
 
 		public virtual string ModbusTcpReadCoilException => "读取线圈异常";
 

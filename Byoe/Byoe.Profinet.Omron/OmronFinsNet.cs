@@ -167,7 +167,7 @@ namespace Byoe.Profinet.Omron
 		public OmronFinsNet()
 		{
 			base.WordLength = 1;
-			base.ByteTransform = new RegularByteTransform(DataFormat.CDAB);
+			base.ByteTransform = new RegularByteTransform(DataFormat.ABCD);
 			base.ByteTransform.IsStringReverseByteWord = true;
 		}
 
