@@ -168,13 +168,12 @@ namespace Byoe.Core
 		{
 			try
 			{
-				string text = "format";
-				Match match = Regex.Match(address, text + "=(ABCD|BADC|DCBA|CDAB);", RegexOptions.IgnoreCase);
+				Match match = Regex.Match(address, @"(?:^|;)\s*format=(ABCD|BADC|DCBA|CDAB)\s*(?=;|$)", RegexOptions.IgnoreCase);
 				if (!match.Success)
 				{
 					return defaultTransform;
 				}
-				string text2 = match.Value.Substring(text.Length + 1, match.Value.Length - text.Length - 2);
+				string text2 = match.Groups[1].Value;
 				DataFormat dataFormat = defaultTransform.DataFormat;
 				switch (text2.ToUpper())
 				{
@@ -191,7 +190,7 @@ namespace Byoe.Core
 					dataFormat = DataFormat.CDAB;
 					break;
 				}
-				address = address.Replace(match.Value, "");
+				address = address.Remove(match.Index, match.Length).Trim().TrimStart(';').TrimEnd(';');
 				if (dataFormat != defaultTransform.DataFormat)
 				{
 					return defaultTransform.CreateByDateFormat(dataFormat);
